@@ -93,7 +93,9 @@ export default function UserProfile() {
         const result = await res.json();
         if (res.ok && result.success) {
           toast.success("Profile updated successfully!");
-          setUserAndToken(result.data?.user || { ...user, ...values }, token);
+          const updatedUser = result.data?.user ? { ...user, ...result.data.user } : { ...user, ...values };
+          if (user?.role && !updatedUser.role) updatedUser.role = user.role;
+          setUserAndToken(updatedUser, token);
           setIsEditing(false);
         } else {
           // If update endpoint not implemented on backend, update local context state

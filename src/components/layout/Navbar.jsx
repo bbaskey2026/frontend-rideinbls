@@ -102,7 +102,7 @@ export default function Navbar() {
           <Toolbar disableGutters sx={{ height: 68, justifyContent: "space-between" }}>
             {/* Brand Logo & Name */}
             <Box
-              onClick={() => navigate("/")}
+              onClick={() => navigate(isAdmin ? "/admin/vehicles" : "/")}
               sx={{
                 display: "flex",
                 alignItems: "center",
@@ -138,15 +138,17 @@ export default function Navbar() {
               </Typography>
               {isAdmin && (
                 <Chip
+                  icon={<Shield size={12} color="#ffffff" />}
                   label="ADMIN"
                   size="small"
                   sx={{
-                    height: 20,
+                    height: 22,
                     fontSize: "0.65rem",
-                    fontWeight: 700,
-                    bgcolor: "rgba(255,255,255,0.1)",
+                    fontWeight: 800,
+                    bgcolor: "rgba(255,255,255,0.12)",
                     color: "#ffffff",
-                    border: "1px solid rgba(255,255,255,0.2)",
+                    border: "1px solid rgba(255,255,255,0.25)",
+                    "& .MuiChip-icon": { ml: 0.5 },
                   }}
                 />
               )}
@@ -160,63 +162,120 @@ export default function Navbar() {
                 gap: 1,
               }}
             >
-              <Button
-                variant="text"
-                onClick={() => navigate("/fleet-catalog")}
-                sx={{
-                  color: location.pathname === "/fleet-catalog" ? "#ffffff" : "#a1a1aa",
-                  fontWeight: location.pathname === "/fleet-catalog" ? 600 : 500,
-                  fontSize: "0.875rem",
-                  "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
-                }}
-              >
-                Fleet Catalog
-              </Button>
-              <Button
-                variant="text"
-                onClick={() => navigate("/find-route")}
-                sx={{
-                  color: location.pathname === "/find-route" ? "#ffffff" : "#a1a1aa",
-                  fontWeight: location.pathname === "/find-route" ? 600 : 500,
-                  fontSize: "0.875rem",
-                  "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
-                }}
-              >
-                Book Ride
-              </Button>
-              <Button
-                variant="text"
-                onClick={() => handleScrollTo("cities")}
-                sx={{
-                  color: "#a1a1aa",
-                  fontSize: "0.875rem",
-                  "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
-                }}
-              >
-                Coverage
-              </Button>
-              <Button
-                variant="text"
-                onClick={() => handleScrollTo("reviews")}
-                sx={{
-                  color: "#a1a1aa",
-                  fontSize: "0.875rem",
-                  "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
-                }}
-              >
-                Reviews
-              </Button>
-              <Button
-                variant="text"
-                onClick={() => handleScrollTo("policies")}
-                sx={{
-                  color: "#a1a1aa",
-                  fontSize: "0.875rem",
-                  "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
-                }}
-              >
-                Policies
-              </Button>
+              {isAdmin ? (
+                /* Admin Navigation Links */
+                <>
+                  <Button
+                    variant="text"
+                    onClick={() => navigate("/admin/vehicles")}
+                    sx={{
+                      color: location.pathname.startsWith("/admin/vehicles") ? "#ffffff" : "#a1a1aa",
+                      fontWeight: location.pathname.startsWith("/admin/vehicles") ? 600 : 500,
+                      fontSize: "0.875rem",
+                      "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
+                    }}
+                  >
+                    Fleet Management
+                  </Button>
+                  <Button
+                    variant="text"
+                    onClick={() => navigate("/admin/userbookings")}
+                    sx={{
+                      color: location.pathname.startsWith("/admin/userbookings") || location.pathname.startsWith("/admin/users") ? "#ffffff" : "#a1a1aa",
+                      fontWeight: location.pathname.startsWith("/admin/userbookings") || location.pathname.startsWith("/admin/users") ? 600 : 500,
+                      fontSize: "0.875rem",
+                      "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
+                    }}
+                  >
+                    User Bookings
+                  </Button>
+                  <Button
+                    variant="text"
+                    onClick={() => navigate("/admin/drivers")}
+                    sx={{
+                      color: location.pathname.startsWith("/admin/drivers") ? "#ffffff" : "#a1a1aa",
+                      fontWeight: location.pathname.startsWith("/admin/drivers") ? 600 : 500,
+                      fontSize: "0.875rem",
+                      "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
+                    }}
+                  >
+                    Driver Management
+                  </Button>
+                  <Button
+                    variant="text"
+                    onClick={() => navigate("/admin/payment-analytics")}
+                    sx={{
+                      color: location.pathname.startsWith("/admin/payment-analytics") ? "#ffffff" : "#a1a1aa",
+                      fontWeight: location.pathname.startsWith("/admin/payment-analytics") ? 600 : 500,
+                      fontSize: "0.875rem",
+                      "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
+                    }}
+                  >
+                    Payment Analytics
+                  </Button>
+                </>
+              ) : (
+                /* Passenger / Guest Navigation Links */
+                <>
+                  <Button
+                    variant="text"
+                    onClick={() => navigate("/fleet-catalog")}
+                    sx={{
+                      color: location.pathname === "/fleet-catalog" ? "#ffffff" : "#a1a1aa",
+                      fontWeight: location.pathname === "/fleet-catalog" ? 600 : 500,
+                      fontSize: "0.875rem",
+                      "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
+                    }}
+                  >
+                    Fleet Catalog
+                  </Button>
+                  <Button
+                    variant="text"
+                    onClick={() => navigate("/find-route")}
+                    sx={{
+                      color: location.pathname === "/find-route" ? "#ffffff" : "#a1a1aa",
+                      fontWeight: location.pathname === "/find-route" ? 600 : 500,
+                      fontSize: "0.875rem",
+                      "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
+                    }}
+                  >
+                    Book Ride
+                  </Button>
+                  <Button
+                    variant="text"
+                    onClick={() => handleScrollTo("cities")}
+                    sx={{
+                      color: "#a1a1aa",
+                      fontSize: "0.875rem",
+                      "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
+                    }}
+                  >
+                    Coverage
+                  </Button>
+                  <Button
+                    variant="text"
+                    onClick={() => handleScrollTo("reviews")}
+                    sx={{
+                      color: "#a1a1aa",
+                      fontSize: "0.875rem",
+                      "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
+                    }}
+                  >
+                    Reviews
+                  </Button>
+                  <Button
+                    variant="text"
+                    onClick={() => handleScrollTo("policies")}
+                    sx={{
+                      color: "#a1a1aa",
+                      fontSize: "0.875rem",
+                      "&:hover": { color: "#ffffff", bgcolor: "rgba(255,255,255,0.05)" },
+                    }}
+                  >
+                    Policies
+                  </Button>
+                </>
+              )}
             </Box>
 
             {/* Desktop Auth / User Controls */}
@@ -287,7 +346,7 @@ export default function Navbar() {
                     PaperProps={{
                       sx: {
                         mt: 1,
-                        minWidth: 200,
+                        minWidth: 220,
                         bgcolor: "#0a0a0a",
                         border: "1px solid #222222",
                         boxShadow: "0 16px 36px rgba(0,0,0,0.8)",
@@ -295,40 +354,49 @@ export default function Navbar() {
                     }}
                   >
                     <Box sx={{ px: 2, py: 1.5 }}>
-                      <Typography variant="body2" sx={{ fontWeight: 600, color: "#ffffff" }}>
-                        {user?.name || "User"}
-                      </Typography>
+                      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", mb: 0.5 }}>
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: "#ffffff" }}>
+                          {user?.name || "User"}
+                        </Typography>
+                        <Chip
+                          label={isAdmin ? "ADMIN" : "PASSENGER"}
+                          size="small"
+                          sx={{
+                            height: 18,
+                            fontSize: "0.6rem",
+                            fontWeight: 700,
+                            bgcolor: isAdmin ? "rgba(255,255,255,0.12)" : "rgba(16,185,129,0.12)",
+                            color: isAdmin ? "#ffffff" : "#34d399",
+                          }}
+                        />
+                      </Box>
                       <Typography variant="caption" sx={{ color: "#71717a", display: "block" }}>
                         {user?.email || user?.mobile || ""}
                       </Typography>
                     </Box>
+
                     <Divider sx={{ borderColor: "#1f1f1f" }} />
-                    <MenuItem onClick={() => handleNavigate("/dashboard")} sx={{ py: 1.25 }}>
-                      <ListItemIcon>
-                        <LayoutDashboard size={16} color="#a1a1aa" />
-                      </ListItemIcon>
-                      <ListItemText primary="Dashboard" primaryTypographyProps={{ fontSize: "0.875rem" }} />
-                    </MenuItem>
-                    <MenuItem onClick={() => handleNavigate("/profile")} sx={{ py: 1.25 }}>
-                      <ListItemIcon>
-                        <User size={16} color="#a1a1aa" />
-                      </ListItemIcon>
-                      <ListItemText primary="Profile Settings" primaryTypographyProps={{ fontSize: "0.875rem" }} />
-                    </MenuItem>
-                    {isAdmin && (
+
+                    {isAdmin ? (
+                      /* Admin Menu Options */
                       <>
-                        <Divider sx={{ borderColor: "#1f1f1f" }} />
                         <MenuItem onClick={() => handleNavigate("/admin/vehicles")} sx={{ py: 1.25 }}>
                           <ListItemIcon>
                             <Car size={16} color="#a1a1aa" />
                           </ListItemIcon>
-                          <ListItemText primary="Manage Vehicles" primaryTypographyProps={{ fontSize: "0.875rem" }} />
+                          <ListItemText primary="Manage Fleet" primaryTypographyProps={{ fontSize: "0.875rem" }} />
                         </MenuItem>
-                        <MenuItem onClick={() => handleNavigate("/admin/users")} sx={{ py: 1.25 }}>
+                        <MenuItem onClick={() => handleNavigate("/admin/userbookings")} sx={{ py: 1.25 }}>
                           <ListItemIcon>
                             <Users size={16} color="#a1a1aa" />
                           </ListItemIcon>
                           <ListItemText primary="Manage Bookings" primaryTypographyProps={{ fontSize: "0.875rem" }} />
+                        </MenuItem>
+                        <MenuItem onClick={() => handleNavigate("/admin/drivers")} sx={{ py: 1.25 }}>
+                          <ListItemIcon>
+                            <Shield size={16} color="#a1a1aa" />
+                          </ListItemIcon>
+                          <ListItemText primary="Manage Drivers" primaryTypographyProps={{ fontSize: "0.875rem" }} />
                         </MenuItem>
                         <MenuItem onClick={() => handleNavigate("/admin/payment-analytics")} sx={{ py: 1.25 }}>
                           <ListItemIcon>
@@ -336,8 +404,31 @@ export default function Navbar() {
                           </ListItemIcon>
                           <ListItemText primary="Payment Analytics" primaryTypographyProps={{ fontSize: "0.875rem" }} />
                         </MenuItem>
+                        <MenuItem onClick={() => handleNavigate("/profile")} sx={{ py: 1.25 }}>
+                          <ListItemIcon>
+                            <User size={16} color="#a1a1aa" />
+                          </ListItemIcon>
+                          <ListItemText primary="Profile Settings" primaryTypographyProps={{ fontSize: "0.875rem" }} />
+                        </MenuItem>
+                      </>
+                    ) : (
+                      /* Passenger Menu Options */
+                      <>
+                        <MenuItem onClick={() => handleNavigate("/dashboard")} sx={{ py: 1.25 }}>
+                          <ListItemIcon>
+                            <LayoutDashboard size={16} color="#a1a1aa" />
+                          </ListItemIcon>
+                          <ListItemText primary="My Bookings" primaryTypographyProps={{ fontSize: "0.875rem" }} />
+                        </MenuItem>
+                        <MenuItem onClick={() => handleNavigate("/profile")} sx={{ py: 1.25 }}>
+                          <ListItemIcon>
+                            <User size={16} color="#a1a1aa" />
+                          </ListItemIcon>
+                          <ListItemText primary="Profile Settings" primaryTypographyProps={{ fontSize: "0.875rem" }} />
+                        </MenuItem>
                       </>
                     )}
+
                     <Divider sx={{ borderColor: "#1f1f1f" }} />
                     <MenuItem
                       onClick={() => {
@@ -433,38 +524,48 @@ export default function Navbar() {
               {user?.name || "User"}
             </Typography>
             <Typography variant="caption" sx={{ color: "#71717a" }}>
-              {user?.role === "admin" ? "Administrator" : "Passenger"}
+              {isAdmin ? "Platform Administrator" : "Verified Passenger"}
             </Typography>
           </Box>
         )}
 
         <List sx={{ p: 0 }}>
-          <ListItem disablePadding sx={{ mb: 0.5 }}>
-            <ListItemButton onClick={() => handleNavigate("/fleet-catalog")} sx={{ borderRadius: 1.5 }}>
-              <ListItemIcon sx={{ minWidth: 36 }}>
-                <Car size={18} color="#a1a1aa" />
-              </ListItemIcon>
-              <ListItemText primary="Fleet Catalog" primaryTypographyProps={{ fontSize: "0.9rem" }} />
-            </ListItemButton>
-          </ListItem>
-
-          <ListItem disablePadding sx={{ mb: 0.5 }}>
-            <ListItemButton onClick={() => handleNavigate("/find-route")} sx={{ borderRadius: 1.5 }}>
-              <ListItemIcon sx={{ minWidth: 36 }}>
-                <Compass size={18} color="#a1a1aa" />
-              </ListItemIcon>
-              <ListItemText primary="Book Ride" primaryTypographyProps={{ fontSize: "0.9rem" }} />
-            </ListItemButton>
-          </ListItem>
-
-          {isAuthenticated && (
+          {isAdmin ? (
+            /* Admin Mobile Drawer Items */
             <>
               <ListItem disablePadding sx={{ mb: 0.5 }}>
-                <ListItemButton onClick={() => handleNavigate("/dashboard")} sx={{ borderRadius: 1.5 }}>
+                <ListItemButton onClick={() => handleNavigate("/admin/vehicles")} sx={{ borderRadius: 1.5 }}>
                   <ListItemIcon sx={{ minWidth: 36 }}>
-                    <LayoutDashboard size={18} color="#a1a1aa" />
+                    <Car size={18} color="#a1a1aa" />
                   </ListItemIcon>
-                  <ListItemText primary="Dashboard" primaryTypographyProps={{ fontSize: "0.9rem" }} />
+                  <ListItemText primary="Fleet Management" primaryTypographyProps={{ fontSize: "0.9rem" }} />
+                </ListItemButton>
+              </ListItem>
+
+              <ListItem disablePadding sx={{ mb: 0.5 }}>
+                <ListItemButton onClick={() => handleNavigate("/admin/userbookings")} sx={{ borderRadius: 1.5 }}>
+                  <ListItemIcon sx={{ minWidth: 36 }}>
+                    <Users size={18} color="#a1a1aa" />
+                  </ListItemIcon>
+                  <ListItemText primary="User Bookings" primaryTypographyProps={{ fontSize: "0.9rem" }} />
+                </ListItemButton>
+              </ListItem>
+
+              <ListItem disablePadding sx={{ mb: 0.5 }}>
+                <ListItemButton onClick={() => handleNavigate("/admin/drivers")} sx={{ borderRadius: 1.5 }}>
+                  <ListItemIcon sx={{ minWidth: 36 }}>
+                    <Shield size={18} color="#a1a1aa" />
+                  </ListItemIcon>
+                  <ListItemText primary="Driver Management" primaryTypographyProps={{ fontSize: "0.9rem" }} />
+                </ListItemButton>
+              </ListItem>
+
+              <ListItem disablePadding sx={{ mb: 0.5 }}>
+                <ListItemButton onClick={() => handleNavigate("/admin/payment-analytics")} sx={{ borderRadius: 1.5 }}>
+                  <ListItemIcon sx={{ minWidth: 36 }}>
+                    <CreditCard size={18} color="#a1a1aa" />
+                  </ListItemIcon>
+                  <ListItemText primary="Payment Analytics" primaryTypographyProps={{ fontSize: "0.9rem" }} />
                 </ListItemButton>
               </ListItem>
 
@@ -473,42 +574,52 @@ export default function Navbar() {
                   <ListItemIcon sx={{ minWidth: 36 }}>
                     <User size={18} color="#a1a1aa" />
                   </ListItemIcon>
-                  <ListItemText primary="Profile" primaryTypographyProps={{ fontSize: "0.9rem" }} />
+                  <ListItemText primary="Profile Settings" primaryTypographyProps={{ fontSize: "0.9rem" }} />
                 </ListItemButton>
               </ListItem>
             </>
-          )}
-
-          {isAdmin && (
+          ) : (
+            /* Passenger & Guest Mobile Drawer Items */
             <>
-              <Divider sx={{ borderColor: "#1f1f1f", my: 1.5 }} />
-              <Typography variant="caption" sx={{ px: 2, color: "#71717a", fontWeight: 700, textTransform: "uppercase" }}>
-                Admin Operations
-              </Typography>
-              <ListItem disablePadding sx={{ mt: 1, mb: 0.5 }}>
-                <ListItemButton onClick={() => handleNavigate("/admin/vehicles")} sx={{ borderRadius: 1.5 }}>
+              <ListItem disablePadding sx={{ mb: 0.5 }}>
+                <ListItemButton onClick={() => handleNavigate("/fleet-catalog")} sx={{ borderRadius: 1.5 }}>
                   <ListItemIcon sx={{ minWidth: 36 }}>
                     <Car size={18} color="#a1a1aa" />
                   </ListItemIcon>
-                  <ListItemText primary="Vehicles" primaryTypographyProps={{ fontSize: "0.9rem" }} />
+                  <ListItemText primary="Fleet Catalog" primaryTypographyProps={{ fontSize: "0.9rem" }} />
                 </ListItemButton>
               </ListItem>
+
               <ListItem disablePadding sx={{ mb: 0.5 }}>
-                <ListItemButton onClick={() => handleNavigate("/admin/users")} sx={{ borderRadius: 1.5 }}>
+                <ListItemButton onClick={() => handleNavigate("/find-route")} sx={{ borderRadius: 1.5 }}>
                   <ListItemIcon sx={{ minWidth: 36 }}>
-                    <Users size={18} color="#a1a1aa" />
+                    <Compass size={18} color="#a1a1aa" />
                   </ListItemIcon>
-                  <ListItemText primary="Bookings" primaryTypographyProps={{ fontSize: "0.9rem" }} />
+                  <ListItemText primary="Book Ride" primaryTypographyProps={{ fontSize: "0.9rem" }} />
                 </ListItemButton>
               </ListItem>
-              <ListItem disablePadding sx={{ mb: 0.5 }}>
-                <ListItemButton onClick={() => handleNavigate("/admin/payment-analytics")} sx={{ borderRadius: 1.5 }}>
-                  <ListItemIcon sx={{ minWidth: 36 }}>
-                    <CreditCard size={18} color="#a1a1aa" />
-                  </ListItemIcon>
-                  <ListItemText primary="Analytics" primaryTypographyProps={{ fontSize: "0.9rem" }} />
-                </ListItemButton>
-              </ListItem>
+
+              {isAuthenticated && (
+                <>
+                  <ListItem disablePadding sx={{ mb: 0.5 }}>
+                    <ListItemButton onClick={() => handleNavigate("/dashboard")} sx={{ borderRadius: 1.5 }}>
+                      <ListItemIcon sx={{ minWidth: 36 }}>
+                        <LayoutDashboard size={18} color="#a1a1aa" />
+                      </ListItemIcon>
+                      <ListItemText primary="My Bookings" primaryTypographyProps={{ fontSize: "0.9rem" }} />
+                    </ListItemButton>
+                  </ListItem>
+
+                  <ListItem disablePadding sx={{ mb: 0.5 }}>
+                    <ListItemButton onClick={() => handleNavigate("/profile")} sx={{ borderRadius: 1.5 }}>
+                      <ListItemIcon sx={{ minWidth: 36 }}>
+                        <User size={18} color="#a1a1aa" />
+                      </ListItemIcon>
+                      <ListItemText primary="Profile" primaryTypographyProps={{ fontSize: "0.9rem" }} />
+                    </ListItemButton>
+                  </ListItem>
+                </>
+              )}
             </>
           )}
         </List>
