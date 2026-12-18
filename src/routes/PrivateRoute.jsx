@@ -3,7 +3,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import AuthContext from "../context/AuthContext";
 import BrandLoader from "../components/common/BrandLoader";
 
-export default function PrivateRoute({ children, adminOnly = false }) {
+export default function PrivateRoute({ children, allowedRoles = null, adminOnly = false }) {
   const { user, token, loading } = useContext(AuthContext);
   const location = useLocation();
 
@@ -19,8 +19,21 @@ export default function PrivateRoute({ children, adminOnly = false }) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (adminOnly && storedUser.role !== "admin") {
-    return <Navigate to="/dashboard" replace />;
+  const userRole = storedUser.role || "user";
+
+  // Handle legacy adminOnly prop
+  if (adminOnly && userRole !== "admin") {
+    return <Navigate to="/unauthorized" state={{ from: location }} replace />;
+  }
+
+  // Handle allowedRoles array prop
+  if (Array.isArray(allowedRoles) && allowedRoles.length > 0) {
+    if (!allowedRoles.includes(userRole)) {
+      if (userRole === "admin") {
+        return <Navigate to="/admin/vehicles" replace />;
+      }
+      return <Navigate to="/unauthorized" state={{ from: location }} replace />;
+    }
   }
 
   return children;

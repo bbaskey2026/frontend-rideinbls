@@ -21,6 +21,7 @@ const VehicleList = lazy(() => import("../features/admin/components/VehicleList"
 const UserBookings = lazy(() => import("../features/admin/components/UserBookings"));
 const AdminPayments = lazy(() => import("../features/admin/components/AdminPayments"));
 const DriverManagement = lazy(() => import("../features/admin/components/DriverManagement"));
+const Unauthorized = lazy(() => import("../components/common/Unauthorized"));
 const NotFound = lazy(() => import("../components/common/NotFound"));
 
 // Helper wrapper for Suspense fallback
@@ -129,11 +130,20 @@ export const router = createBrowserRouter([
         ),
       },
 
-      // Authenticated User Routes
+      {
+        path: "unauthorized",
+        element: (
+          <SuspenseWrapper>
+            <Unauthorized />
+          </SuspenseWrapper>
+        ),
+      },
+
+      // Authenticated Passenger / User Routes
       {
         path: "dashboard",
         element: (
-          <PrivateRoute>
+          <PrivateRoute allowedRoles={["user"]}>
             <SuspenseWrapper>
               <Dashboard />
             </SuspenseWrapper>
@@ -158,7 +168,7 @@ export const router = createBrowserRouter([
           {
             index: true,
             element: (
-              <PrivateRoute adminOnly={true}>
+              <PrivateRoute allowedRoles={["admin"]}>
                 <SuspenseWrapper>
                   <VehicleList />
                 </SuspenseWrapper>
@@ -168,7 +178,7 @@ export const router = createBrowserRouter([
           {
             path: "dashboard",
             element: (
-              <PrivateRoute adminOnly={true}>
+              <PrivateRoute allowedRoles={["admin"]}>
                 <SuspenseWrapper>
                   <VehicleList />
                 </SuspenseWrapper>
@@ -178,7 +188,7 @@ export const router = createBrowserRouter([
           {
             path: "vehicles",
             element: (
-              <PrivateRoute adminOnly={true}>
+              <PrivateRoute allowedRoles={["admin"]}>
                 <SuspenseWrapper>
                   <VehicleList />
                 </SuspenseWrapper>
@@ -188,7 +198,7 @@ export const router = createBrowserRouter([
           {
             path: "users",
             element: (
-              <PrivateRoute adminOnly={true}>
+              <PrivateRoute allowedRoles={["admin"]}>
                 <SuspenseWrapper>
                   <UserBookings />
                 </SuspenseWrapper>
@@ -198,7 +208,7 @@ export const router = createBrowserRouter([
           {
             path: "userbookings",
             element: (
-              <PrivateRoute adminOnly={true}>
+              <PrivateRoute allowedRoles={["admin"]}>
                 <SuspenseWrapper>
                   <UserBookings />
                 </SuspenseWrapper>
@@ -208,9 +218,19 @@ export const router = createBrowserRouter([
           {
             path: "payment-analytics",
             element: (
-              <PrivateRoute adminOnly={true}>
+              <PrivateRoute allowedRoles={["admin"]}>
                 <SuspenseWrapper>
                   <AdminPayments />
+                </SuspenseWrapper>
+              </PrivateRoute>
+            ),
+          },
+          {
+            path: "drivers",
+            element: (
+              <PrivateRoute allowedRoles={["admin"]}>
+                <SuspenseWrapper>
+                  <DriverManagement />
                 </SuspenseWrapper>
               </PrivateRoute>
             ),

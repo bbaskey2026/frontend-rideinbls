@@ -4,35 +4,80 @@ import API_ENDPOINTS from "../config/api";
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  // Load user and token from localStorage on mount
-  useEffect(() => {
+  const [user, setUser] = useState(() => {
     try {
       const storedUser = localStorage.getItem("user");
-      const storedToken = localStorage.getItem("token");
-
-      if (storedUser && storedToken) {
-        setUser(JSON.parse(storedUser));
-        setToken(storedToken);
-      }
-    } catch (err) {
-      console.error("Error parsing user from localStorage:", err);
-      localStorage.removeItem("user");
-      localStorage.removeItem("token");
-    } finally {
-      setLoading(false);
+      return storedUser ? JSON.parse(storedUser) : null;
+    } catch {
+      return null;
     }
+  });
+
+  const [token, setToken] = useState(() => {
+    try {
+      return localStorage.getItem("token") || null;
+    } catch {
+      return null;
+    }
+  });
+
+  const [loading, setLoading] = useState(false);
+
+  // Synchronize authentication state across browser tabs and on tab focus
+  useEffect(() => {
+    const syncAuth = () => {
+      try {
+        const storedUser = localStorage.getItem("user");
+        const storedToken = localStorage.getItem("token");
+
+        if (storedUser && storedToken) {
+          const parsed = JSON.parse(storedUser);
+          setUser((prev) => (JSON.stringify(prev) !== JSON.stringify(parsed) ? parsed : prev));
+          setToken((prev) => (prev !== storedToken ? storedToken : prev));
+        } else {
+          setUser(null);
+          setToken(null);
+        }
+      } catch (err) {
+        console.error("Error syncing auth storage:", err);
+      }
+    };
+
+    const handleStorageChange = (e) => {
+      if (e.key === "user" || e.key === "token" || e.key === null) {
+        syncAuth();
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        syncAuth();
+      }
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, []);
 
   // Generic function to set user and token
   const setUserAndToken = (userData, tokenData) => {
     setUser(userData);
     setToken(tokenData);
-    localStorage.setItem("user", JSON.stringify(userData));
-    localStorage.setItem("token", tokenData);
+    if (userData) {
+      localStorage.setItem("user", JSON.stringify(userData));
+    } else {
+      localStorage.removeItem("user");
+    }
+    if (tokenData) {
+      localStorage.setItem("token", tokenData);
+    } else {
+      localStorage.removeItem("token");
+    }
   };
 
   // Logout
@@ -253,12 +298,26 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const role = user?.role || (token ? "user" : "guest");
+  const isAuthenticated = Boolean(user && token);
+  const isAdmin = Boolean(user && user.role === "admin");
+  const isManager = Boolean(user && user.role === "manager");
+  const isDriver = Boolean(user && user.role === "driver");
+  const isUser = Boolean(user && (user.role === "user" || !user.role));
+  const hasRole = (...roles) => (user && user.role ? roles.includes(user.role) : false);
+
   return (
     <AuthContext.Provider
       value={{
         user,
         token,
         loading,
+        role,
+        isAdmin,
+        isManager,
+        isDriver,
+        isUser,
+        hasRole,
         setUserAndToken,
         logout,
         register,

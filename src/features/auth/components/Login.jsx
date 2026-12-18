@@ -66,7 +66,16 @@ export default function Login() {
 
     if (result.success) {
       setShowOtpModal(false);
-      const destination = result.role === "admin" ? "/admin/vehicles" : (location.state?.from?.pathname || "/dashboard");
+      let destination = "/dashboard";
+      if (result.role === "admin") {
+        destination = "/admin/vehicles";
+      } else if (
+        location.state?.from?.pathname &&
+        !location.state.from.pathname.startsWith("/admin") &&
+        location.state.from.pathname !== "/unauthorized"
+      ) {
+        destination = location.state.from.pathname;
+      }
       navigate(destination, { replace: true });
     } else {
       setOtpMessage(result.message || "Invalid OTP. Try again.");
